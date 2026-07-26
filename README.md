@@ -58,11 +58,11 @@ done
 blueprint Dog:
     shard name
     
-    prep with own, dog_name:
+    prep(own, dog_name):
         own~>name = dog_name
     done
     
-    spec bark with own:
+    spec bark(own):
         show "|own~>name| says Woof!"
     done
 done
@@ -95,6 +95,27 @@ always:
 done
 ```
 
+### Modules
+```nervestack
+toolkit MathTools:
+    share spec square with x giving Num:
+        forward x * x
+    done
+done
+
+bring MathTools
+result = funcall square(5)
+```
+
+### Concurrency
+```nervestack
+paral:
+    show "Task 1 starting..."
+    wait 1000
+    show "Task 1 complete!"
+hold
+```
+
 ---
 
 ## MVP Features
@@ -106,7 +127,7 @@ The web-based playground demonstrates:
 3. **AST Visualization** — View the Abstract Syntax Tree in real-time
 4. **JSON Export** — AST output ready for C++ runtime consumption
 5. **Simulated Output** — Preview program execution results
-6. **8 Example Programs** — From Hello World to full OOP demos
+6. **9 Example Programs** — From Hello World to full OOP demos
 
 ---
 
