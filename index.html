@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nervestack (NSPL) — AI-First Hackathon MVP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:20px 30px;border-bottom:2px solid #00ff88}
+.header h1{font-size:28px;color:#00ff88;display:flex;align-items:center;gap:10px}
+.header h1 span{font-size:12px;background:#00ff88;color:#000;padding:2px 8px;border-radius:4px;font-weight:600}
+.header p{color:#8892b0;font-size:13px;margin-top:5px}
+.main{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 80px)}
+.panel{border-right:1px solid #1e1e2e}
+.panel:last-child{border-right:none}
+.panel-header{background:#1a1a2e;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a3e}
+.panel-header h2{font-size:13px;color:#00ff88;text-transform:uppercase;letter-spacing:1px}
+.panel-header select{background:#0a0a0f;color:#e0e0e0;border:1px solid #2a2a3e;padding:5px 10px;border-radius:4px;font-size:12px}
+textarea{width:100%;height:100%;background:#0a0a0f;color:#00ff88;border:none;padding:15px;font-family:'Fira Code','Cascadia Code',monospace;font-size:13px;line-height:1.6;resize:none;tab-size:4}
+textarea:focus{outline:none}
+.output{padding:15px;font-family:'Fira Code',monospace;font-size:12px;line-height:1.6;overflow:auto;height:100%;white-space:pre-wrap}
+.json-key{color:#00ff88}
+.json-string{color:#f1fa8c}
+.json-number{color:#bd93f9}
+.json-bool{color:#ff79c6}
+.json-null{color:#6272a4}
+.examples{display:flex;gap:5px;flex-wrap:wrap;padding:10px 15px;background:#0f0f1a;border-bottom:1px solid #1e1e2e}
+.examples button{background:#1a1a2e;color:#8892b0;border:1px solid #2a2a3e;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:11px;transition:all 0.2s}
+.examples button:hover{background:#00ff88;color:#000;border-color:#00ff88}
+.examples button.active{background:#00ff88;color:#000;border-color:#00ff88}
+.status{padding:8px 15px;background:#0f0f1a;border-top:1px solid #1e1e2e;font-size:11px;color:#6272a4;display:flex;justify-content:space-between}
+.arch{position:fixed;bottom:20px;right:20px;background:#1a1a2e;border:1px solid #2a2a3e;border-radius:8px;padding:15px;font-size:11px;max-width:280px;z-index:100}
+.arch h3{color:#00ff88;margin-bottom:8px;font-size:12px}
+.arch .flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.arch .box{background:#0a0a0f;border:1px solid #2a2a3e;padding:3px 8px;border-radius:4px;color:#bd93f9}
+.arch .arrow{color:#6272a4}
+@media(max-width:900px){.main{grid-template-columns:1fr;height:auto}.panel{min-height:50vh}}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🧠 Nervestack (NSPL) <span>MVP v1.0</span></h1>
+<p>Universal User-Oriented Programming Language — Python Frontend → AST → JSON → C++ Runtime</p>
+</div>
+<div class="examples" id="examples"></div>
+<div class="main">
+<div class="panel">
+<div class="panel-header">
+<h2>📝 NSPL Editor</h2>
+<select id="viewMode" onchange="updateOutput()">
+<option value="ast">AST View</option>
+<option value="json">JSON View</option>
+<option value="tokens">Tokens</option>
+<option value="output">Simulated Output</option>
+</select>
+</div>
+<textarea id="editor" spellcheck="false" oninput="updateOutput()"></textarea>
+</div>
+<div class="panel">
+<div class="panel-header">
+<h2>📊 <span id="viewLabel">Abstract Syntax Tree</span></h2>
+</div>
+<div class="output" id="output"></div>
+</div>
+</div>
+<div class="status">
+<span id="statusLeft">Ready</span>
+<span id="statusRight">Nervestack Neuron Institute (NNI) — Summer School '26 Hackathon</span>
+</div>
+<div class="arch">
+<h3>⚡ Architecture</h3>
+<div class="flow">
+<div class="box">.nspl</div><span class="arrow">→</span>
+<div class="box">Python Lexer</div><span class="arrow">→</span>
+<div class="box">Parser</div><span class="arrow">→</span>
+<div class="box">AST</div><span class="arrow">→</span>
+<div class="box">JSON</div><span class="arrow">→</span>
+<div class="box">C++ Runtime</div>
+</div>
+</div>
+<script>
+const KEYWORDS=['firm','show','spec','note','forward','giving','when','otherwise','done','traverse','from','to','until','halt','proceed','wait','attempt','trap','always','trigger','blame','peek','Num','Text','On','Off','Nil','is','as','a','an','blueprint','has','does','make','own','adopt','spawn','module','share','bring','contract','needs','fulfills','both','either','and','or','ask','with','signal','listen','pack','unpack','prep','shard','solid','hidden','shielded','internal','embed','paral','hold','toolkit','plug','bridge','inlet','link','expose','authen','transform','condense'];
+const EXAMPLES={
+"Hello World":`< Hello World - First Nervestack Program >\n\nshow "Hello, Nervestack!"`,
+"Variables":`< Variables - Python-style declaration >\n< firm = const (immutable), regular = mutable >\n\nname = "Aaditya"\nage = 19\nfirm PI = 3.14\nfirm LANGUAGE = "Nervestack"\n\nshow "Name: |name|"\nshow "Age: |age|"\nshow "PI: |PI|"\nshow "Language: |LANGUAGE|"`,
+"Functions":`< Functions - spec keyword >\n\nspec greet with name:\n    show "Hello, |name|! Welcome to Nervestack."\ndone\n\nspec add with a, b giving Num:\n    forward a + b\ndone\n\nfuncall greet("Developer")\nresult = funcall add(5, 10)\nshow "5 + 10 = |result|"`,
+"Control Flow":`< Control Flow - when/otherwise/traverse/until >\n\nscore = 85\n\nwhen score >= 90:\n    show "Grade: A"\notherwise when score >= 80:\n    show "Grade: B"\notherwise:\n    show "Grade: C"\ndone\n\n< For loop >\ntraverse i from 1 to 5:\n    show "Step: |i|"\ndone\n\n< While loop >\ncount = 0\nuntil count >= 3:\n    show "Count: |count|"\n    count = count + 1\ndone`,
+"OOP":`< OOP - blueprint/adopt/spawn/own/shard/prep >\n\nblueprint Animal:\n    shard name\n    shard sound\n\n    prep with own, animal_name, animal_sound:\n        own~>name = animal_name\n        own~>sound = animal_sound\n    done\n\n    spec speak with own:\n        show "|own~>name| says |own~>sound|!"\n    done\ndone\n\nblueprint Dog adopt Animal:\n    prep with own, dog_name:\n        own~>name = dog_name\n        own~>sound = "Woof"\n    done\n\n    spec fetch with own:\n        show "|own~>name| is fetching!"\n    done\ndone\n\nfirm my_dog = spawn Dog("Buddy")\nfuncall my_dog~>speak()\nfuncall my_dog~>fetch()`,
+"Error Handling":`< Error Handling - attempt/trap/conclude >\n\nspec safe_divide with a, b giving Num:\n    attempt:\n        when b == 0:\n            trigger MathError("Cannot divide by zero")\n        done\n        forward a / b\n    trap MathError:\n        show "Error: |peek|"\n    always:\n        show "Division attempted"\n    done\ndone\n\nresult = funcall safe_divide(10, 2)\nshow "10 / 2 = |result|"\nresult2 = funcall safe_divide(10, 0)\nshow "10 / 0 = |result2|"`,
+"Modules":`< Modules - toolkit/plug/share/bring >\n\nmodule MathTools:\n    spec square with x giving Num:\n        forward x * x\n    done\n\n    spec cube with x giving Num:\n        forward x * x * x\n    done\ndone\n\nbring MathTools\n\nresult1 = funcall MathTools~>square(5)\nshow "5² = |result1|"\n\nresult2 = funcall MathTools~>cube(3)\nshow "3³ = |result2|"`,
+"Concurrency":`< Concurrency - paral/hold/signal/listen >\n\nparal:\n    show "Task 1 starting..."\n    wait 1000\n    show "Task 1 complete!"\nhold\n\nsignal DownloadComplete\n    show "File downloaded!"\nlisten DownloadComplete\n    show "Processing file..."`,
+"Full Demo":`< Nervestack Full Demo - All Features >\n\n< Variables >\nfirm VERSION = "2.0"\nlang_name = "Nervestack"\nshow "🧠 |lang_name| v|VERSION|"\n\n< Blueprint >\nblueprint Neuron:\n    shard id\n    shard status\n\n    prep with own, neuron_id:\n        own~>id = neuron_id\n        own~>status = "active"\n    done\n\n    spec activate with own:\n        own~>status = "firing"\n        show "Neuron |own~>id|: |own~>status|"\n    done\n\n    spec deactivate with own:\n        own~>status = "idle"\n        show "Neuron |own~>id|: |own~>status|"\n    done\ndone\n\n< Main >\nspec main():\n    show "=== Nervestack MVP Demo ==="\n    \n    < Create neurons >\n    firm n1 = spawn Neuron(1)\n    firm n2 = spawn Neuron(2)\n    \n    < Activate >\n    funcall n1~>activate()\n    funcall n2~>activate()\n    \n    < Loop >\n    traverse i from 1 to 3:\n        show "Processing step |i|"\n    done\n    \n    < Error handling >\n    attempt:\n        show "Risky operation..."\n    trap Error:\n        show "Caught: |peek|"\n    always:\n        show "Cleanup done"\n    done\n    \n    show "=== Demo Complete ==="\ndone\n\nfuncall main()`
+};
+function initExamples(){const c=document.getElementById('examples');Object.keys(EXAMPLES).forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{document.getElementById('editor').value=EXAMPLES[name];document.querySelectorAll('.examples button').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateOutput()};if(i===0)b.classList.add('active');c.appendChild(b)})}
+function tokenize(code){const tokens=[];let i=0;while(i<code.length){if(code[i]==='<'&&code[i+1]==='^'){let j=i+2;while(j<code.length-1&&!(code[j]==='^'&&code[j+1]==='>'))j++;i=j+2;continue}if(code[i]==='<'&&code.slice(i,i+4)!=='<^ '&&code[i+1]!=='='&&code[i+1]!=='^'){let j=i+1;let isComment=false;while(j<code.length&&code[j]!=='\n'){if(code[j]==='>'){isComment=true;break}j++}if(isComment){i=j+1;continue}}if(code[i].match(/\s/)){i++;continue}if(code[i].match(/[0-9]/)){let num='';while(i<code.length&&(code[i].match(/[0-9.]/)))num+=code[i++];tokens.push({type:'NUMBER',value:parseFloat(num)});continue}if(code[i]==='"'){i++;let str='';while(i<code.length&&code[i]!=='"')str+=code[i++];i++;tokens.push({type:'STRING',value:str});continue}if(code[i].match(/[a-zA-Z_]/)){let word='';while(i<code.length&&code[i].match(/[a-zA-Z0-9_]/))word+=code[i++];const kw=KEYWORDS.find(k=>k===word);tokens.push({type:kw?kw.toUpperCase():'IDENTIFIER',value:word});continue}const ops={'=':'ASSIGN','+':'PLUS','-':'MINUS','*':'MULTIPLY','/':'DIVIDE','(':'LPAREN',')':'RPAREN','{':'LBRACE','}':'RBRACE','[':'LBRACKET',']':'RBRACKET',':':'COLON',',':'COMMA','.':'DOT','~>':'ACCESS','..':'RANGE','==':'EQUALS','!=':'NOTEQUAL','<=':'LTE','>=':'GTE','<':'LT','>':'GT','>':'GT'};const two=code.slice(i,i+2);const one=code[i];if(ops[two]){tokens.push({type:ops[two],value:two});i+=2;continue}if(ops[one]){tokens.push({type:ops[one],value:one});i++;continue}i++}tokens.push({type:'EOF',value:null});return tokens}
+function parseToAST(code){const tokens=tokenize(code);const ast={type:'Program',body:[]};let i=0;function peek(){return tokens[i]||{type:'EOF'}}function advance(){return tokens[i++]}function expect(type){const t=advance();if(t.type!==type)throw new Error(`Expected ${type}, got ${t.type}`);return t}function parseStatement(){const t=peek();if(t.type==='SHOW')return parseShow();if(t.type==='FIRM')return parseFirm();if(t.type==='SPEC')return parseSpec();if(t.type==='BLUEPRINT')return parseBlueprint();if(t.type==='WHEN')return parseWhen();if(t.type==='TRAVERSE')return parseTraverse();if(t.type==='UNTIL')return parseUntil();if(t.type==='ATTEMPT')return parseAttempt();if(t.type==='SPAWN')return parseSpawn();if(t.type==='FUNCALL'||(t.type==='IDENTIFIER'&&tokens[i+1]&&tokens[i+1].type==='LPAREN'))return parseFuncall();if(t.type==='IDENTIFIER'&&tokens[i+1]&&tokens[i+1].type==='ASSIGN')return parseAssign();return parseExpr()}function parseShow(){expect('SHOW');const args=[parseExpr()];while(peek().type==='COMMA'){advance();args.push(parseExpr())}return{type:'ShowStatement',arguments:args}}function parseFirm(){expect('FIRM');const name=advance().value;expect('ASSIGN');const value=parseExpr();return{type:'ConstantDecl',name,value}}function parseAssign(){const name=advance().value;expect('ASSIGN');const value=parseExpr();return{type:'Assignment',name,value}}function parseSpec(){expect('SPEC');const name=advance().value;const params=[];if(peek().type==='WITH'){advance();params.push(advance().value);while(peek().type==='COMMA'){advance();params.push(advance().value)}}let returnType=null;if(peek().type==='GIVING'){advance();returnType=advance().value}expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'FunctionDecl',name,params,returnType,body}}function parseBlueprint(){expect('BLUEPRINT');const name=advance().value;let parent=null;if(peek().type==='ADOPT'){advance();parent=advance().value}expect('COLON');const attrs=[];const methods=[];while(peek().type!=='DONE'&&peek().type!=='EOF'){if(peek().type==='SHARD'){advance();attrs.push(advance().value)}else if(peek().type==='PREP'){advance();methods.push(parseSpec())}else if(peek().type==='SPEC'){methods.push(parseSpec())}else{advance()}}expect('DONE');return{type:'BlueprintDecl',name,parent,attributes:attrs,methods}}function parseWhen(){expect('WHEN');const condition=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='OTHERWISE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'WhenStatement',condition,body}}function parseTraverse(){expect('TRAVERSE');const varName=advance().value;expect('FROM');const start=parseExpr();expect('TO');const end=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'TraverseStatement',variable:varName,start,end,body}}function parseUntil(){expect('UNTIL');const condition=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'UntilStatement',condition,body}}function parseAttempt(){expect('ATTEMPT');expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'AttemptStatement',body}}function parseSpawn(){expect('SPAWN');const name=advance().value;expect('LPAREN');const args=[];if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}expect('RPAREN');return{type:'SpawnExpression',blueprint:name,arguments:args}}function parseFuncall(){const name=advance().value;expect('LPAREN');const args=[];if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}expect('RPAREN');return{type:'FunctionCall',name,arguments:args}}function parseExpr(){return parsePrimary()}function parsePrimary(){const t=peek();if(t.type==='NUMBER'){advance();return{type:'Number',value:t.value}}if(t.type==='STRING'){advance();return{type:'String',value:t.value}}if(t.type==='IDENTIFIER'){advance();return{type:'Identifier',name:t.value}}if(t.type==='LPAREN'){advance();const expr=parseExpr();expect('RPAREN');return expr}advance();return{type:'Unknown',token:t.type}}while(peek().type!=='EOF')try{ast.body.push(parseStatement())}catch(e){break}return{ast,tokens}}
+function simulateOutput(code){const lines=[];const stmts=code.split('\n');for(const line of stmts){const trimmed=line.trim();if(trimmed.startsWith('show')){const match=trimmed.match(/show\s+"([^"]*)"/);if(match)lines.push(match[1].replace(/\|(\w+)\|/g,(_,v)=>v))}}return lines.join('\n')||'(Program output appears here)'}
+function syntaxHighlight(json){if(typeof json!=='string')json=JSON.stringify(json,null,2);return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"([^"]+)":/g,'<span class="json-key">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="json-string">"$1"</span>').replace(/: (\d+\.?\d*)/g,': <span class="json-number">$1</span>').replace(/: (true|false)/g,': <span class="json-bool">$1</span>').replace(/: (null)/g,': <span class="json-null">$1</span>')}
+function updateOutput(){const code=document.getElementById('editor').value;const mode=document.getElementById('viewMode').value;const out=document.getElementById('output');const label=document.getElementById('viewLabel');try{const result=parseToAST(code);if(mode==='ast'){label.textContent='Abstract Syntax Tree';out.innerHTML=syntaxHighlight(result.ast)}else if(mode==='json'){label.textContent='JSON Output';out.innerHTML=syntaxHighlight(JSON.stringify(result.ast,null,2))}else if(mode==='tokens'){label.textContent='Token Stream';out.innerHTML=syntaxHighlight(result.tokens.filter(t=>t.type!=='EOF'))}else{label.textContent='Simulated Output';const output=simulateOutput(code);out.innerHTML='<span style="color:#00ff88">$ nspl run program.nspl</span>\n\n'+output}document.getElementById('statusLeft').textContent=`${code.split('\n').length} lines | ${result.tokens.length-1} tokens | Mode: ${mode.toUpperCase()}`}catch(e){out.innerHTML=`<span style="color:#ff5555">Parse Error: ${e.message}</span>`;document.getElementById('statusLeft').textContent='Error in parsing'}}
+window.onload=()=>{initExamples();document.getElementById('editor').value=EXAMPLES['Hello World'];updateOutput()};
+</script>
+</body>
+</html>
