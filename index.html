@@ -35,8 +35,8 @@ textarea:focus{outline:none}
 </head>
 <body>
 <div class="header">
-<h1>🧠 Nervestack (NSPL) <span>MVP v1.0</span></h1>
-<p>Universal User-Oriented Programming Language — Python Frontend → AST → JSON → C++ Runtime</p>
+<h1>🧠 Nervestack (NSPL) <span>MVP v2.0</span></h1>
+<p>Universal User-Oriented Programming Language — Python Frontend → AST → JSON → C++ Runtime | 71+ Keywords</p>
 </div>
 <div class="examples" id="examples"></div>
 <div class="main">
@@ -75,24 +75,778 @@ textarea:focus{outline:none}
 </div>
 </div>
 <script>
-const KEYWORDS=['firm','show','spec','note','forward','giving','when','otherwise','done','traverse','from','to','until','halt','proceed','wait','attempt','trap','always','trigger','blame','peek','Num','Text','On','Off','Nil','is','as','a','an','blueprint','has','does','make','own','adopt','spawn','module','share','bring','contract','needs','fulfills','both','either','and','or','ask','with','signal','listen','pack','unpack','prep','shard','solid','hidden','shielded','internal','embed','paral','hold','toolkit','plug','bridge','inlet','link','expose','authen','transform','condense'];
+const KEYWORDS=[
+  'firm','show','spec','note','forward','giving','when','otherwise','done',
+  'traverse','from','to','until','halt','proceed','wait',
+  'attempt','trap','always','trigger','blame','peek',
+  'Num','Text','On','Off','Nil','is','as','a','an',
+  'blueprint','has','does','make','own','adopt','spawn',
+  'module','share','bring','contract','needs','fulfills',
+  'both','either','and','or','ask','with',
+  'signal','listen','pack','unpack','prep','shard','solid',
+  'hidden','shielded','internal','embed','paral','hold',
+  'toolkit','plug','bridge','inlet','link','expose','authen',
+  'transform','condense',
+  'den','funcall',
+  'floor','residue','keyval',
+  'magnitude','snip','part','knit',
+  'scale','mask','meld','flip','invert','grow','trim',
+  'knot','tag'
+];
+
 const EXAMPLES={
-"Hello World":`< Hello World - First Nervestack Program >\n\nshow "Hello, Nervestack!"`,
-"Variables & Constants":`< Variables (Python-style) & Constants (firm = const) >\n\nname = "Aaditya"\nage = 19\nfirm PI = 3.14\nfirm LANGUAGE = "Nervestack"\n\nshow "Name: |name|"\nshow "Age: |age|"\nshow "PI: |PI|"\nshow "Language: |LANGUAGE|"`,
-"Functions":`< Functions - spec keyword >\n\nspec greet with name:\n    show "Hello, |name|! Welcome to Nervestack."\ndone\n\nspec add with a, b giving Num:\n    forward a + b\ndone\n\nfuncall greet("Developer")\nresult = funcall add(5, 10)\nshow "5 + 10 = |result|"`,
-"Control Flow":`< Control Flow - when/otherwise/traverse/until >\n\nscore = 85\n\nwhen score >= 90:\n    show "Grade: A"\notherwise when score >= 80:\n    show "Grade: B"\notherwise:\n    show "Grade: C"\ndone\n\n< For loop >\ntraverse i from 1 to 5:\n    show "Step: |i|"\ndone\n\n< While loop >\ncount = 0\nuntil count >= 3:\n    show "Count: |count|"\n    count = count + 1\ndone`,
-"OOP":`< OOP - blueprint/adopt/spawn/own/shard/prep >\n\nblueprint Animal:\n    shard name\n    shard sound\n\n    prep(own, animal_name, animal_sound):\n        own~>name = animal_name\n        own~>sound = animal_sound\n    done\n\n    spec speak(own):\n        show "|own~>name| says |own~>sound|!"\n    done\ndone\n\nblueprint Dog adopt Animal:\n    prep(own, dog_name):\n        own~>name = dog_name\n        own~>sound = "Woof"\n    done\n\n    spec fetch(own):\n        show "|own~>name| is fetching!"\n    done\ndone\n\nfirm my_dog = spawn Dog("Buddy")\nfuncall my_dog~>speak()\nfuncall my_dog~>fetch()`,
-"Error Handling":`< Error Handling - attempt/trap/always >\n\nspec safe_divide with a, b giving Num:\n    attempt:\n        when b == 0:\n            trigger MathError("Cannot divide by zero")\n        done\n        forward a / b\n    trap MathError:\n        show "Error: |peek|"\n    always:\n        show "Division attempted"\n    done\ndone\n\nresult = funcall safe_divide(10, 2)\nshow "10 / 2 = |result|"\nresult2 = funcall safe_divide(10, 0)\nshow "10 / 0 = |result2|"`,
-"Modules":`< Modules - toolkit/plug/share/bring >\n\ntoolkit MathTools:\n    share spec square with x giving Num:\n        forward x * x\n    done\n\n    share spec cube with x giving Num:\n        forward x * x * x\n    done\ndone\n\nbring MathTools\n\nresult1 = funcall square(5)\nshow "5² = |result1|"\n\nresult2 = funcall cube(3)\nshow "3³ = |result2|"`,
-"Concurrency":`< Concurrency - paral/hold/signal/listen >\n\nparal:\n    show "Task 1 starting..."\n    wait 1000\n    show "Task 1 complete!"\nhold\n\nsignal DownloadComplete\n    show "File downloaded!"\nlisten DownloadComplete\n    show "Processing file..."`,
-"Full Demo":`< Nervestack Full Demo - All Features >\n\n< Variables >\nfirm VERSION = "2.0"\nlang_name = "Nervestack"\nshow "🧠 |lang_name| v|VERSION|"\n\n< Blueprint >\nblueprint Neuron:\n    shard id\n    shard status\n\n    prep(own, neuron_id):\n        own~>id = neuron_id\n        own~>status = "active"\n    done\n\n    spec activate(own):\n        own~>status = "firing"\n        show "Neuron |own~>id|: |own~>status|"\n    done\n\n    spec deactivate(own):\n        own~>status = "idle"\n        show "Neuron |own~>id|: |own~>status|"\n    done\ndone\n\n< Main >\nspec main():\n    show "=== Nervestack MVP Demo ==="\n    \n    < Create neurons >\n    firm n1 = spawn Neuron(1)\n    firm n2 = spawn Neuron(2)\n    \n    < Activate >\n    funcall n1~>activate()\n    funcall n2~>activate()\n    \n    < Loop >\n    traverse i from 1 to 3:\n        show "Processing step |i|"\n    done\n    \n    < Error handling >\n    attempt:\n        show "Risky operation..."\n    trap Error:\n        show "Caught: |peek|"\n    always:\n        show "Cleanup done"\n    done\n    \n    show "=== Demo Complete ==="\ndone\n\nfuncall main()`
+"Hello World":`< Hello World - First Nervestack Program >
+
+show "Hello, Nervestack!"`,
+
+"Variables & Constants":`< Variables (Python-style) & Constants (firm = const) >
+
+name = "Aaditya"
+age = 19
+firm PI = 3.14
+firm LANGUAGE = "Nervestack"
+
+show "Name: |name|"
+show "Age: |age|"
+show "PI: |PI|"
+show "Language: |LANGUAGE|"`,
+
+"Functions":`< Functions - spec keyword >
+
+spec greet with name:
+    show "Hello, |name|! Welcome to Nervestack."
+done
+
+spec add with a, b giving Num:
+    forward a + b
+done
+
+funcall greet("Developer")
+result = funcall add(5, 10)
+show "5 + 10 = |result|"`,
+
+"Control Flow":`< Control Flow - when/otherwise/traverse/until >
+
+score = 85
+
+when score >= 90:
+    show "Grade: A"
+otherwise when score >= 80:
+    show "Grade: B"
+otherwise:
+    show "Grade: C"
+done
+
+< For loop >
+traverse i from 1 to 5:
+    show "Step: |i|"
+done
+
+< While loop >
+count = 0
+until count >= 3:
+    show "Count: |count|"
+    count = count + 1
+done`,
+
+"OOP":`< OOP - blueprint/adopt/spawn/own/shard/prep >
+
+blueprint Animal:
+    shard name
+    shard sound
+
+    prep(own, animal_name, animal_sound):
+        own~>name = animal_name
+        own~>sound = animal_sound
+    done
+
+    spec speak(own):
+        show "|own~>name| says |own~>sound|!"
+    done
+done
+
+blueprint Dog adopt Animal:
+    prep(own, dog_name):
+        own~>name = dog_name
+        own~>sound = "Woof"
+    done
+
+    spec fetch(own):
+        show "|own~>name| is fetching!"
+    done
+done
+
+firm my_dog = spawn Dog("Buddy")
+funcall my_dog~>speak()
+funcall my_dog~>fetch()`,
+
+"Error Handling":`< Error Handling - attempt/trap/always/trigger >
+
+spec safe_divide with a, b giving Num:
+    attempt:
+        when b == 0:
+            trigger MathError("Cannot divide by zero")
+        done
+        forward a / b
+    trap MathError:
+        show "Error: |peek|"
+    always:
+        show "Division attempted"
+    done
+done
+
+result = funcall safe_divide(10, 2)
+show "10 / 2 = |result|"
+result2 = funcall safe_divide(10, 0)
+show "10 / 0 = |result2|"`,
+
+"Modules":`< Modules - toolkit/plug/share/bring >
+
+toolkit MathTools:
+    share spec square with x giving Num:
+        forward x * x
+    done
+
+    share spec cube with x giving Num:
+        forward x * x * x
+    done
+done
+
+bring MathTools
+
+result1 = funcall square(5)
+show "5² = |result1|"
+
+result2 = funcall cube(3)
+show "3³ = |result2|"`,
+
+"Concurrency":`< Concurrency - paral/hold/signal/listen >
+
+paral:
+    show "Task 1 starting..."
+    wait 1000
+    show "Task 1 complete!"
+hold
+
+signal DownloadComplete
+    show "File downloaded!"
+listen DownloadComplete
+    show "Processing file..."`,
+
+"KeyVal (Dict)":`< KeyVal - Dictionary/Map data structure >
+
+firm user = keyval {
+    "name": "Aaditya",
+    "age": 19,
+    "role": "Luminary",
+    "lang": "Nervestack"
+}
+
+show "User: |user|"
+show "Name: |user["name"]|"
+show "Age: |user["age"]|"`,
+
+"Bitwise Ops":`< Bitwise Operations - mask, meld, flip, invert, grow, trim >
+
+a = 12
+b = 10
+
+show "a = |a|, b = |b|"
+
+< AND (mask) >
+result = mask a, b
+show "a & b = |result|"
+
+< OR (meld) >
+result = meld a, b
+show "a | b = |result|"
+
+< XOR (flip) >
+result = flip a, b
+show "a ^ b = |result|"
+
+< NOT (invert) >
+result = invert a
+show "~a = |result|"
+
+< Left Shift (grow) >
+result = grow a, 2
+show "a << 2 = |result|"
+
+< Right Shift (trim) >
+result = trim a, 1
+show "a >> 1 = |result|"`,
+
+"Power & Math":`< Power, Floor Division, Modulo >
+
+base = 2
+exp = 8
+
+< Power (scale) >
+result = scale base, exp
+show "2^8 = |result|"
+
+< Floor Division (floor) >
+result = floor 17, 3
+show "17 // 3 = |result|"
+
+< Modulo (residue) >
+result = residue 17, 3
+show "17 % 3 = |result|"
+
+< Length (magnitude) >
+msg = "Nervestack"
+len = magnitude msg
+show "Length of |msg| = |len|"
+
+< Slice (snip) >
+text = "Hello, Nervestack!"
+sub = snip text, 7, 17
+show "Slice: |sub|"`,
+
+"Ternary & Walrus":`< Ternary (tag) and Walrus (knot) >
+
+score = 85
+
+< Ternary - tag >
+grade = tag score >= 90, "A", "B"
+show "Score |score| → Grade |grade|"
+
+< Walrus - knot >
+knot x = 42
+show "Walrus assigned x = |x|"
+
+< Walrus in condition >
+when knot y = 100:
+    show "y was assigned |y| and is truthy"
+done`,
+
+"String Functions":`< String Functions - magnitude, snip, part, knit >
+
+sentence = "Nervestack is the future"
+
+< Length (magnitude) >
+len = magnitude sentence
+show "Length: |len|"
+
+< Split (part) >
+words = part sentence, " "
+show "Words: |words|"
+
+< Join (knit) >
+rejoined = knit words, " - "
+show "Joined: |rejoined|"
+
+< Slice (snip) >
+sub = snip sentence, 0, 11
+show "First word: |sub|"`,
+
+"Lambda (den)":`< Den - Lambda/Anonymous functions >
+
+double = den x: x * 2
+show "double(5) = |funcall double(5)|"
+
+spec apply with f, val:
+    forward f(val)
+done
+
+triple = den x: x * 3
+result = funcall apply(triple, 7)
+show "apply(triple, 7) = |result|"`,
+
+"Full Demo":`< Nervestack Full Demo - All Features >
+
+< Variables >
+firm VERSION = "2.0"
+lang_name = "Nervestack"
+show "🧠 |lang_name| v|VERSION|"
+
+< Blueprint >
+blueprint Neuron:
+    shard id
+    shard status
+
+    prep(own, neuron_id):
+        own~>id = neuron_id
+        own~>status = "active"
+    done
+
+    spec activate(own):
+        own~>status = "firing"
+        show "Neuron |own~>id|: |own~>status|"
+    done
+
+    spec deactivate(own):
+        own~>status = "idle"
+        show "Neuron |own~>id|: |own~>status|"
+    done
+done
+
+< Main >
+spec main():
+    show "=== Nervestack MVP Demo ==="
+
+    firm n1 = spawn Neuron(1)
+    firm n2 = spawn Neuron(2)
+
+    funcall n1~>activate()
+    funcall n2~>activate()
+
+    traverse i from 1 to 3:
+        show "Processing step |i|"
+    done
+
+    attempt:
+        show "Risky operation..."
+    trap Error:
+        show "Caught: |peek|"
+    always:
+        show "Cleanup done"
+    done
+
+    show "=== Demo Complete ==="
+done
+
+funcall main()`
 };
-function initExamples(){const c=document.getElementById('examples');Object.keys(EXAMPLES).forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{document.getElementById('editor').value=EXAMPLES[name];document.querySelectorAll('.examples button').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateOutput()};if(i===0)b.classList.add('active');c.appendChild(b)})}
-function tokenize(code){const tokens=[];let i=0;while(i<code.length){if(code[i]==='<'&&code[i+1]==='^'){let j=i+2;while(j<code.length-1&&!(code[j]==='^'&&code[j+1]==='>'))j++;i=j+2;continue}if(code[i]==='<'&&code[i+1]!=='^'&&code[i+1]!=='='){let j=i+1;let isComment=false;while(j<code.length&&code[j]!=='\n'){if(code[j]==='>'){isComment=true;break}j++}if(isComment){i=j+1;continue}}if(code[i].match(/\s/)){i++;continue}if(code[i].match(/[0-9]/)){let num='';while(i<code.length&&code[i].match(/[0-9.]/))num+=code[i++];tokens.push({type:'NUMBER',value:parseFloat(num)});continue}if(code[i]==='"'){i++;let str='';while(i<code.length&&code[i]!=='"')str+=code[i++];i++;tokens.push({type:'STRING',value:str});continue}if(code[i].match(/[a-zA-Z_]/)){let word='';while(i<code.length&&code[i].match(/[a-zA-Z0-9_]/))word+=code[i++];const kw=KEYWORDS.find(k=>k===word);tokens.push({type:kw?kw.toUpperCase():'WORD',value:word});continue}const ops={'=':'ASSIGN','+':'PLUS','-':'MINUS','*':'MULTIPLY','/':'DIVIDE','(':'LPAREN',')':'RPAREN','{':'LBRACE','}':'RBRACE',':':'COLON',',':'COMMA','..':'RANGE','==':'EQUALS',"'=":'NOT_EQUALS','<=':'LTE','>=':'GTE','<':'LT','>':'GT','~>':'ACCESS'};const two=code.slice(i,i+2);const one=code[i];if(ops[two]){tokens.push({type:ops[two],value:two});i+=2;continue}if(ops[one]){tokens.push({type:ops[one],value:one});i++;continue}i++}tokens.push({type:'EOF',value:null});return tokens}
-function parseToAST(code){const tokens=tokenize(code);const ast={type:'Program',statements:[]};let i=0;function peek(){return tokens[i]||{type:'EOF'}}function advance(){return tokens[i++]}function expect(type){const t=advance();if(t.type!==type)throw new Error(`Expected ${type}, got ${t.type}`);return t}function parseStatement(){const t=peek();if(t.type==='SHOW')return parseShow();if(t.type==='FIRM')return parseFirm();if(t.type==='SPEC')return parseSpec();if(t.type==='BLUEPRINT')return parseBlueprint();if(t.type==='WHEN')return parseWhen();if(t.type==='TRAVERSE')return parseTraverse();if(t.type==='UNTIL')return parseUntil();if(t.type==='ATTEMPT')return parseAttempt();if(t.type==='SPAWN')return parseSpawn();if(t.type==='WORD'&&t.value==='funcall')return parseFuncall();if(t.type==='WORD'&&tokens[i+1]&&tokens[i+1].type==='ASSIGN')return parseAssign();return parseExpr()}function parseShow(){expect('SHOW');const args=[parseExpr()];while(peek().type==='COMMA'){advance();args.push(parseExpr())}return{type:'ShowStatement',expressions:args}}function parseFirm(){expect('FIRM');const name=advance().value;expect('ASSIGN');const value=parseExpr();return{type:'ConstantDecl',const_name:name,value}}function parseAssign(){const name=advance().value;expect('ASSIGN');const value=parseExpr();return{type:'VarAssign',target:{type:'VarAccess',var_name:name},value}}function parseSpec(){expect('SPEC');const name=advance().value;const params=[];if(peek().type==='WITH'){advance();params.push(advance().value);while(peek().type==='COMMA'){advance();params.push(advance().value)}}let returnType=null;if(peek().type==='GIVING'){advance();returnType=advance().value}expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'FunctionDecl',name,params,body,func_type:'spec',returnType}}function parseBlueprint(){expect('BLUEPRINT');const name=advance().value;let parent=null;if(peek().type==='ADOPT'){advance();parent=advance().value}expect('COLON');const attributes=[];const methods=[];let constructor=null;while(peek().type!=='DONE'&&peek().type!=='EOF'){if(peek().type==='SHARD'){advance();attributes.push(advance().value)}else if(peek().type==='PREP'){constructor=parseConstructor()}else if(peek().type==='SPEC'){methods.push(parseSpec())}else{advance()}}expect('DONE');return{type:'BlueprintNode',name,parent,attributes,methods,constructor}}function parseConstructor(){expect('PREP');expect('LPAREN');const params=['own'];if(peek().type!=='RPAREN'){params.push(advance().value);while(peek().type==='COMMA'){advance();params.push(advance().value)}}expect('RPAREN');expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'ConstructorDecl',params,body}}function parseWhen(){expect('WHEN');const condition=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='OTHERWISE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'CheckStatement',condition,body}}function parseTraverse(){expect('TRAVERSE');const var_name=advance().value;expect('FROM');const start_val=parseExpr();expect('TO');const end_val=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'TraverseNode',var_name,start_val,end_val,body}}function parseUntil(){expect('UNTIL');const condition=parseExpr();expect('COLON');const body=[];while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());expect('DONE');return{type:'UntilNode',condition,body}}function parseAttempt(){expect('ATTEMPT');expect('COLON');const attempt_body=[];while(peek().type!=='DONE'&&peek().type!=='TRAP'&&peek().type!=='ALWAYS'&&peek().type!=='EOF')attempt_body.push(parseStatement());const trap_clauses=[];while(peek().type==='TRAP'){advance();const error_type=advance().value;expect('COLON');const trap_body=[];while(peek().type!=='DONE'&&peek().type!=='TRAP'&&peek().type!=='ALWAYS'&&peek().type!=='EOF')trap_body.push(parseStatement());trap_clauses.push({error_type,body:trap_body})}let conclude_clause=null;if(peek().type==='ALWAYS'){advance();expect('COLON');conclude_clause=[];while(peek().type!=='DONE'&&peek().type!=='EOF')conclude_clause.push(parseStatement())}expect('DONE');return{type:'AttemptTrapConclude',attempt_body,trap_clauses,conclude_clause}}function parseSpawn(){expect('SPAWN');const blueprint_name=advance().value;expect('LPAREN');const arguments=[];if(peek().type!=='RPAREN'){arguments.push(parseExpr());while(peek().type==='COMMA'){advance();arguments.push(parseExpr())}}expect('RPAREN');return{type:'SpawnNode',blueprint_name,arguments}}function parseFuncall(){advance();const name=advance().value;expect('LPAREN');const args=[];if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}expect('RPAREN');return{type:'FunctionCall',function_name:name,arguments:args}}function parseExpr(){return parsePrimary()}function parsePrimary(){const t=peek();if(t.type==='NUMBER'){advance();return{type:'Number',value:t.value}}if(t.type==='STRING'){advance();return{type:'String',value:t.value}}if(t.type==='WORD'){advance();return{type:'VarAccess',var_name:t.value}}if(t.type==='LPAREN'){advance();const expr=parseExpr();expect('RPAREN');return expr}advance();return{type:'Unknown',token:t.type}}while(peek().type!=='EOF')try{ast.statements.push(parseStatement())}catch(e){break}return{ast,tokens}}
-function simulateOutput(code){const lines=[];const stmts=code.split('\n');for(const line of stmts){const trimmed=line.trim();if(trimmed.startsWith('show')){const match=trimmed.match(/show\s+"([^"]*)"/);if(match)lines.push(match[1].replace(/\|(\w+)\|/g,(_,v)=>v))}}return lines.join('\n')||'(Program output appears here)'}
-function syntaxHighlight(json){if(typeof json!=='string')json=JSON.stringify(json,null,2);return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"([^"]+)":/g,'<span class="json-key">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="json-string">"$1"</span>').replace(/: (\d+\.?\d*)/g,': <span class="json-number">$1</span>').replace(/: (true|false)/g,': <span class="json-bool">$1</span>').replace(/: (null)/g,': <span class="json-null">$1</span>')}
-function updateOutput(){const code=document.getElementById('editor').value;const mode=document.getElementById('viewMode').value;const out=document.getElementById('output');const label=document.getElementById('viewLabel');try{const result=parseToAST(code);if(mode==='ast'){label.textContent='Abstract Syntax Tree';out.innerHTML=syntaxHighlight(result.ast)}else if(mode==='json'){label.textContent='JSON Output';out.innerHTML=syntaxHighlight(JSON.stringify(result.ast,null,2))}else if(mode==='tokens'){label.textContent='Token Stream';out.innerHTML=syntaxHighlight(result.tokens.filter(t=>t.type!=='EOF'))}else{label.textContent='Simulated Output';out.innerHTML='<span style="color:#00ff88">$ nspl run program.nspl</span>\n\n'+simulateOutput(code)}document.getElementById('statusLeft').textContent=`${code.split('\n').length} lines | ${result.tokens.length-1} tokens | Mode: ${mode.toUpperCase()}`}catch(e){out.innerHTML=`<span style="color:#ff5555">Parse Error: ${e.message}</span>`;document.getElementById('statusLeft').textContent='Error in parsing'}}
+
+function initExamples(){
+  const c=document.getElementById('examples');
+  Object.keys(EXAMPLES).forEach((name,i)=>{
+    const b=document.createElement('button');
+    b.textContent=name;
+    b.onclick=()=>{
+      document.getElementById('editor').value=EXAMPLES[name];
+      document.querySelectorAll('.examples button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      updateOutput()
+    };
+    if(i===0)b.classList.add('active');
+    c.appendChild(b)
+  })
+}
+
+function tokenize(code){
+  const tokens=[];
+  let i=0;
+  while(i<code.length){
+    if(code[i]==='<'&&code[i+1]==='^'){
+      let j=i+2;
+      while(j<code.length-1&&!(code[j]==='^'&&code[j+1]==='>'))j++;
+      i=j+2;continue
+    }
+    if(code[i]==='<'&&code[i+1]!=='^'&&code[i+1]!=='='){
+      let j=i+1;let isComment=false;
+      while(j<code.length&&code[j]!=='\n'){
+        if(code[j]==='>'){isComment=true;break}j++
+      }
+      if(isComment){i=j+1;continue}
+    }
+    if(code[i].match(/\s/)){i++;continue}
+    if(code[i].match(/[0-9]/)){
+      let num='';
+      while(i<code.length&&code[i].match(/[0-9.]/))num+=code[i++];
+      tokens.push({type:'NUMBER',value:parseFloat(num)});continue
+    }
+    if(code[i]==='"'){
+      i++;let str='';
+      while(i<code.length&&code[i]!=='"')str+=code[i++];
+      i++;tokens.push({type:'STRING',value:str});continue
+    }
+    if(code[i].match(/[a-zA-Z_]/)){
+      let word='';
+      while(i<code.length&&code[i].match(/[a-zA-Z0-9_]/))word+=code[i++];
+      const kw=KEYWORDS.find(k=>k===word);
+      tokens.push({type:kw?kw.toUpperCase():'WORD',value:word});continue
+    }
+    const two=code.slice(i,i+2);
+    const one=code[i];
+    const ops={
+      '=':'ASSIGN','+':'PLUS','-':'MINUS','*':'MULTIPLY',
+      '(':'LPAREN',')':'RPAREN','{':'LBRACE','}':'RBRACE',
+      ':':'COLON',',':'COMMA',
+      '==':'EQUALS',"'=":'NOT_EQUALS',
+      '<=':'LTE','>=':'GTE','<':'LT','>':'GT',
+      '~>':'ACCESS',
+      '//':'FLOOR','**':'POWER','%':'RESIDUE',
+      '&':'BIT_AND','|':'BIT_OR','^':'BIT_XOR','~':'BIT_NOT',
+      '?':'TERNARY',
+      ':=':'WALRUS'
+    };
+    if(two==='//'){tokens.push({type:'FLOOR',value:'//'});i+=2;continue}
+    if(two==='**'){tokens.push({type:'POWER',value:'**'});i+=2;continue}
+    if(two==='<='){tokens.push({type:'LTE',value:'<='});i+=2;continue}
+    if(two==='>='){tokens.push({type:'GTE',value:'>='});i+=2;continue}
+    if(two==='=='){tokens.push({type:'EQUALS',value:'=='});i+=2;continue}
+    if(two==='~='){tokens.push({type:'ACCESS',value:'~>'});i+=2;continue}
+    if(two==='!='){tokens.push({type:'NOT_EQUALS',value:'!='});i+=2;continue}
+    if(two===':='){tokens.push({type:'WALRUS',value:=':='});i+=2;continue}
+    if(ops[one]){tokens.push({type:ops[one],value:one});i++;continue}
+    i++
+  }
+  tokens.push({type:'EOF',value:null});
+  return tokens
+}
+
+function parseToAST(code){
+  const tokens=tokenize(code);
+  const ast={type:'Program',statements:[]};
+  let i=0;
+  function peek(){return tokens[i]||{type:'EOF'}}
+  function advance(){return tokens[i++]}
+  function expect(type){const t=advance();if(t.type!==type)throw new Error(`Expected ${type}, got ${t.type}`);return t}
+
+  function parseStatement(){
+    const t=peek();
+    if(t.type==='SHOW')return parseShow();
+    if(t.type==='FIRM')return parseFirm();
+    if(t.type==='SPEC')return parseSpec();
+    if(t.type==='BLUEPRINT')return parseBlueprint();
+    if(t.type==='WHEN')return parseWhen();
+    if(t.type==='TRAVERSE')return parseTraverse();
+    if(t.type==='UNTIL')return parseUntil();
+    if(t.type==='ATTEMPT')return parseAttempt();
+    if(t.type==='SPAWN')return parseSpawn();
+    if(t.type==='TOOLKIT')return parseToolkit();
+    if(t.type==='BRING')return parseBring();
+    if(t.type==='PARAL')return parseParal();
+    if(t.type==='SIGNAL')return parseSignal();
+    if(t.type==='LISTEN')return parseListen();
+    if(t.type==='WORD'&&t.value==='funcall')return parseFuncall();
+    if(t.type==='WORD'&&tokens[i+1]&&tokens[i+1].type==='ASSIGN')return parseAssign();
+    if(t.type==='WORD'&&tokens[i+1]&&tokens[i+1].type==='WALRUS')return parseWalrus();
+    return parseExpr()
+  }
+
+  function parseShow(){
+    expect('SHOW');
+    const args=[parseExpr()];
+    while(peek().type==='COMMA'){advance();args.push(parseExpr())}
+    return{type:'ShowStatement',expressions:args}
+  }
+
+  function parseFirm(){
+    expect('FIRM');
+    const name=advance().value;
+    expect('ASSIGN');
+    const value=parseExpr();
+    return{type:'ConstantDecl',const_name:name,value}
+  }
+
+  function parseAssign(){
+    const name=advance().value;
+    expect('ASSIGN');
+    const value=parseExpr();
+    return{type:'VarAssign',target:{type:'VarAccess',var_name:name},value}
+  }
+
+  function parseWalrus(){
+    const name=advance().value;
+    expect('WALRUS');
+    const value=parseExpr();
+    return{type:'WalrusAssign',var_name:name,value}
+  }
+
+  function parseSpec(){
+    expect('SPEC');
+    const name=advance().value;
+    const params=[];
+    if(peek().type==='WITH'){
+      advance();
+      params.push(advance().value);
+      while(peek().type==='COMMA'){advance();params.push(advance().value)}
+    }
+    let returnType=null;
+    if(peek().type==='GIVING'){advance();returnType=advance().value}
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('DONE');
+    return{type:'FunctionDecl',name,params,body,func_type:'spec',returnType}
+  }
+
+  function parseBlueprint(){
+    expect('BLUEPRINT');
+    const name=advance().value;
+    let parent=null;
+    if(peek().type==='ADOPT'){advance();parent=advance().value}
+    expect('COLON');
+    const members=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF'){
+      if(peek().type==='SHARD'){advance();members.push({type:'ShardDecl',name:advance().value})}
+      else if(peek().type==='HAS'){advance();const n=advance().value;expect('ASSIGN');members.push({type:'HasDecl',name:n,value:parseExpr()})}
+      else if(peek().type==='DOES'){advance();members.push(parseSpec())}
+      else if(peek().type==='PREP'){advance();members.push(parseSpec())}
+      else{advance()}
+    }
+    expect('DONE');
+    return{type:'BlueprintDecl',name,parent,members}
+  }
+
+  function parseWhen(){
+    expect('WHEN');
+    const condition=parseExpr();
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='OTHERWISE'&&peek().type!=='EOF')body.push(parseStatement());
+    let elseBody=null;
+    if(peek().type==='OTHERWISE'){
+      advance();
+      if(peek().type==='WHEN'){elseBody=parseWhen()}
+      else{expect('COLON');elseBody=[];while(peek().type!=='DONE'&&peek().type!=='EOF')elseBody.push(parseStatement())}
+    }
+    expect('DONE');
+    return{type:'WhenNode',condition,body,elseBody}
+  }
+
+  function parseTraverse(){
+    expect('TRAVERSE');
+    const var_name=advance().value;
+    expect('FROM');
+    const start=parseExpr();
+    expect('TO');
+    const end=parseExpr();
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('DONE');
+    return{type:'TraverseNode',var_name,start,end,body}
+  }
+
+  function parseUntil(){
+    expect('UNTIL');
+    const condition=parseExpr();
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('DONE');
+    return{type:'UntilNode',condition,body}
+  }
+
+  function parseAttempt(){
+    expect('ATTEMPT');
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='TRAP'&&peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    let catchType=null,catchVar=null,catchBody=[],finallyBody=[];
+    if(peek().type==='TRAP'){
+      advance();
+      if(peek().type!=='COLON'){catchType=advance().value;
+        if(peek().type==='WORD'){catchVar=advance().value}
+      }
+      expect('COLON');
+      while(peek().type!=='ALWAYS'&&peek().type!=='DONE'&&peek().type!=='EOF')catchBody.push(parseStatement());
+    }
+    if(peek().type==='ALWAYS'){
+      advance();expect('COLON');
+      while(peek().type!=='DONE'&&peek().type!=='EOF')finallyBody.push(parseStatement());
+    }
+    expect('DONE');
+    return{type:'AttemptNode',body,catchType,catchVar,catchBody,finallyBody}
+  }
+
+  function parseSpawn(){
+    expect('SPAWN');
+    const name=advance().value;
+    const args=[];
+    if(peek().type==='LPAREN'){
+      advance();
+      if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}
+      expect('RPAREN');
+    }
+    return{type:'SpawnNode',class_name:name,args}
+  }
+
+  function parseToolkit(){
+    expect('TOOLKIT');
+    const name=advance().value;
+    expect('COLON');
+    const members=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF'){
+      if(peek().type==='SHARE'){advance();members.push(parseSpec())}
+      else{advance()}
+    }
+    expect('DONE');
+    return{type:'ToolkitNode',name,members}
+  }
+
+  function parseBring(){
+    expect('BRING');
+    const name=advance().value;
+    return{type:'BringNode',module_name:name}
+  }
+
+  function parseParal(){
+    expect('PARAL');
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='HOLD'&&peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('HOLD');
+    return{type:'ParalNode',body}
+  }
+
+  function parseSignal(){
+    expect('SIGNAL');
+    const name=advance().value;
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('DONE');
+    return{type:'SignalNode',name,body}
+  }
+
+  function parseListen(){
+    expect('LISTEN');
+    const name=advance().value;
+    expect('COLON');
+    const body=[];
+    while(peek().type!=='DONE'&&peek().type!=='EOF')body.push(parseStatement());
+    expect('DONE');
+    return{type:'ListenNode',name,body}
+  }
+
+  function parseFuncall(){
+    advance();
+    const name=advance().value;
+    const args=[];
+    if(peek().type==='LPAREN'){
+      advance();
+      if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}
+      expect('RPAREN');
+    }
+    return{type:'FunctionCallNode',name,args}
+  }
+
+  function parseExpr(){
+    let left=parsePrimary();
+    while(peek().type==='PLUS'||peek().type==='MINUS'||peek().type==='MULTIPLY'||peek().type==='DIVIDE'||
+          peek().type==='FLOOR'||peek().type==='POWER'||peek().type==='RESIDUE'||
+          peek().type==='BIT_AND'||peek().type==='BIT_OR'||peek().type==='BIT_XOR'||
+          peek().type==='EQUALS'||peek().type==='NOT_EQUALS'||
+          peek().type==='LT'||peek().type==='GT'||peek().type==='LTE'||peek().type==='GTE'){
+      const op=advance().value;
+      const right=parsePrimary();
+      left={type:'BinaryOp',op,left,right}
+    }
+    if(peek().type==='TERNARY'){
+      advance();
+      const trueExpr=parseExpr();
+      expect('COLON');
+      const falseExpr=parseExpr();
+      left={type:'TernaryNode',condition:left,trueExpr,falseExpr}
+    }
+    return left
+  }
+
+  function parsePrimary(){
+    const t=peek();
+    if(t.type==='NUMBER'){advance();return{type:'Number',value:t.value}}
+    if(t.type==='STRING'){advance();return{type:'String',value:t.value}}
+    if(t.type==='KEYVAL'){return parseKeyVal()}
+    if(t.type==='MAGNITUDE'){advance();expect('LPAREN');const e=parseExpr();expect('RPAREN');return{type:'FuncCall',name:'magnitude',args:[e]}}
+    if(t.type==='SNIP'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'snip',args:a}}
+    if(t.type==='PART'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'part',args:a}}
+    if(t.type==='KNIT'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'knit',args:a}}
+    if(t.type==='FLOOR'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'floor',args:a}}
+    if(t.type==='RESIDUE'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'residue',args:a}}
+    if(t.type==='SCALE'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'scale',args:a}}
+    if(t.type==='MASK'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'mask',args:a}}
+    if(t.type==='MELD'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'meld',args:a}}
+    if(t.type==='FLIP'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'flip',args:a}}
+    if(t.type==='INVERT'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'invert',args:a}}
+    if(t.type==='GROW'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'grow',args:a}}
+    if(t.type==='TRIM'){advance();expect('LPAREN');const a=[parseExpr()];while(peek().type==='COMMA'){advance();a.push(parseExpr())}expect('RPAREN');return{type:'FuncCall',name:'trim',args:a}}
+    if(t.type==='BIT_NOT'){advance();return{type:'UnaryOp',op:'~',operand:parsePrimary()}}
+    if(t.type==='LPAREN'){advance();const e=parseExpr();expect('RPAREN');return e}
+    if(t.type==='LBRACE'){return parseKeyVal()}
+    if(t.type==='WORD'){
+      const name=t.value;
+      if(tokens[i+1]&&tokens[i+1].type==='LPAREN'){
+        advance();advance();
+        const args=[];
+        if(peek().type!=='RPAREN'){args.push(parseExpr());while(peek().type==='COMMA'){advance();args.push(parseExpr())}}
+        expect('RPAREN');
+        return{type:'FunctionCallNode',name,args}
+      }
+      if(tokens[i+1]&&tokens[i+1].type==='ACCESS'){
+        const obj={type:'VarAccess',var_name:name};
+        advance();
+        while(peek().type==='ACCESS'){
+          advance();
+          const prop=advance().value;
+          obj={type:'AttributeAccess',object:obj,attribute:prop}
+        }
+        return obj
+      }
+      advance();
+      return{type:'VarAccess',var_name:name}
+    }
+    advance();
+    return{type:'Unknown',value:t.value||t.type}
+  }
+
+  function parseKeyVal(){
+    if(peek().type==='KEYVAL')advance();
+    expect('LBRACE');
+    const pairs=[];
+    while(peek().type!=='RBRACE'&&peek().type!=='EOF'){
+      const key=parseExpr();
+      expect('COLON');
+      const value=parseExpr();
+      pairs.push({key,value});
+      if(peek().type==='COMMA')advance();
+    }
+    expect('RBRACE');
+    return{type:'KeyValNode',pairs}
+  }
+
+  while(peek().type!=='EOF'){
+    ast.statements.push(parseStatement());
+  }
+  return{ast,tokens}
+}
+
+function simulateOutput(code){
+  const lines=[];
+  const stmts=code.split('\n');
+  for(const line of stmts){
+    const trimmed=line.trim();
+    if(trimmed.startsWith('show')){
+      const match=trimmed.match(/show\s+"([^"]*)"/);
+      if(match)lines.push(match[1].replace(/\|(\w+)\|/g,(_,v)=>v))
+    }
+  }
+  return lines.join('\n')||'(Program output appears here)'
+}
+
+function syntaxHighlight(json){
+  if(typeof json!=='string')json=JSON.stringify(json,null,2);
+  return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"([^"]+)":/g,'<span class="json-key">"$1"</span>:')
+    .replace(/: "([^"]*)"/g,': <span class="json-string">"$1"</span>')
+    .replace(/: (\d+\.?\d*)/g,': <span class="json-number">$1</span>')
+    .replace(/: (true|false)/g,': <span class="json-bool">$1</span>')
+    .replace(/: (null)/g,': <span class="json-null">$1</span>')
+}
+
+function updateOutput(){
+  const code=document.getElementById('editor').value;
+  const mode=document.getElementById('viewMode').value;
+  const out=document.getElementById('output');
+  const label=document.getElementById('viewLabel');
+  try{
+    const result=parseToAST(code);
+    if(mode==='ast'){label.textContent='Abstract Syntax Tree';out.innerHTML=syntaxHighlight(result.ast)}
+    else if(mode==='json'){label.textContent='JSON Output';out.innerHTML=syntaxHighlight(JSON.stringify(result.ast,null,2))}
+    else if(mode==='tokens'){label.textContent='Token Stream';out.innerHTML=syntaxHighlight(result.tokens.filter(t=>t.type!=='EOF'))}
+    else{label.textContent='Simulated Output';out.innerHTML='<span style="color:#00ff88">$ nspl run program.nspl</span>\n\n'+simulateOutput(code)}
+    document.getElementById('statusLeft').textContent=`${code.split('\n').length} lines | ${result.tokens.length-1} tokens | Mode: ${mode.toUpperCase()}`
+  }catch(e){
+    out.innerHTML=`<span style="color:#ff5555">Parse Error: ${e.message}</span>`;
+    document.getElementById('statusLeft').textContent='Error in parsing'
+  }
+}
+
 window.onload=()=>{initExamples();document.getElementById('editor').value=EXAMPLES['Hello World'];updateOutput()};
 </script>
 </body>
